@@ -1,0 +1,190 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap');
+
+:root{
+  --bg-start: #071020;
+  --bg-mid: #0b1220;
+  --muted: #94a3b8;
+}
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html, body, #__next {
+}
+
+body{
+  font-family: 'Inter', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+  -webkit-font-smoothing:antialiased;
+  -moz-osx-font-smoothing:grayscale;
+  background: linear-gradient(180deg, var(--bg-start) 0%, #0b0620 100%);
+  color: #e6eef8;
+}
+
+.glass {
+  background: rgba(255,255,255,0.04);
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(255,255,255,0.06);
+}
+
+.navbar-glass {
+  background: rgba(15, 23, 42, 0.8);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  color: #e6eef8;
+}
+
+.navbar-glass a {
+  color: #cbd5e1;
+}
+
+.btn-primary{
+  @apply inline-flex items-center gap-2 px-6 py-3 rounded-lg bg-gradient-to-r from-violet-500 to-indigo-500 text-white font-semibold shadow-lg hover:from-violet-600 hover:to-indigo-600 transition;
+}
+
+.card {
+  @apply bg-white/5 rounded-2xl shadow-md p-6 border border-white/10;
+  color: #e6eef8;
+}
+
+input, textarea, select {
+  @apply bg-white/5 border border-white/10 text-white placeholder:text-white/50 outline-none;
+}
+
+/* small utility for muted text */
+.muted { color: #9aa6bf }
+
+/* 3D flip card utilities */
+.flip-card { perspective: 1200px; }
+.flip-card-inner { transform-style: preserve-3d; transition: transform 0.6s; width:100%; }
+.group:hover .flip-card-inner { transform: rotateY(180deg); }
+.flip-card-front, .flip-card-back { backface-visibility: hidden; -webkit-backface-visibility: hidden; }
+.flip-card-front { position: relative; }
+.flip-card-back { position: absolute; inset: 0; transform: rotateY(180deg); }
+
+/* Infinite carousel animations */
+@keyframes scroll-left {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+@keyframes scroll-right {
+  0% { transform: translateX(-50%); }
+  100% { transform: translateX(0); }
+}
+
+.carousel-track {
+  animation: scroll-left 10s linear infinite;
+}
+
+.carousel-track.scroll-right {
+  animation: scroll-right 10s linear infinite;
+}
+
+.carousel-track:hover {
+  animation-play-state: paused;
+}
+
+/* Scroll snap and section animations */
+html {
+  scroll-behavior: smooth;
+  scroll-snap-type: y mandatory;
+}
+
+.section-snap {
+  scroll-snap-align: start;
+  scroll-snap-stop: always;
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slideInDown {
+  from {
+    opacity: 0;
+    transform: translateY(-40px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slideInLeft {
+  from {
+    opacity: 0;
+    transform: translateX(-40px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes slideInRight {
+  from {
+    opacity: 0;
+    transform: translateX(40px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes scaleIn {
+  from {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.fade-in {
+  animation: fadeInUp 0.8s ease-out forwards;
+}
+
+.slide-in-down {
+  animation: slideInDown 0.8s ease-out forwards;
+}
+
+.slide-in-left {
+  animation: slideInLeft 0.8s ease-out forwards;
+}
+
+.slide-in-right {
+  animation: slideInRight 0.8s ease-out forwards;
+}
+
+.scale-in {
+  animation: scaleIn 0.8s ease-out forwards;
+}
+
+/* Alternating section themes */
+.section-dark {
+  background: linear-gradient(180deg, var(--bg-start) 0%, #0b0620 100%);
+  color: #e6eef8;
+}
+
+.section-light {
+  background: linear-gradient(180deg, #f8f9fa 0%, #f3f4f6 100%);
+  color: #1f2937;
+}
+
+.section-light .text-slate-100 { color: #1f2937; }
+.section-light .text-slate-300 { color: #6b7280; }
+.section-light .text-slate-600 { color: #9ca3af; }
+.section-light .bg-white\/5 { background: rgba(0,0,0,0.05); border-color: rgba(0,0,0,0.1); }
+.section-light .btn-primary { background: linear-gradient(135deg, #7c3aed, #6366f1); }
+.section-light .card { background: rgba(255,255,255,0.8); border-color: rgba(0,0,0,0.1); color: #1f2937; }
